@@ -1,0 +1,3 @@
+import {loadEnvConfig} from '@next/env';loadEnvConfig(process.cwd());import {arSummary,apSummary,arAgeing,apAgeing,integrityChecks} from '../src/lib/finance';
+async function main(){const [ar,ap,ara,apa,checks]=await Promise.all([arSummary(),apSummary(),arAgeing(),apAgeing(),integrityChecks()]);console.log(JSON.stringify({ar:{outstanding:ar.outstanding,overdue:ar.overdue,unallocated:ar.unallocated_receipts},ap:{outstanding:ap.outstanding,overdue:ap.overdue,unallocated:ap.unallocated_payments},ar_ageing_total:ara.total,ap_ageing_total:apa.total,checks},null,2));if(Math.abs(ara.total-ar.outstanding)>.05||Math.abs(apa.total-ap.outstanding)>.05)throw new Error('Ageing totals do not reconcile');}
+main().catch(e=>{console.error(e);process.exitCode=1});

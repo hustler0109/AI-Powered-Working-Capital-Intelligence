@@ -1,0 +1,4 @@
+export const inr = (value: number | null | undefined) => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(Number(value||0));
+export const inrCompact = (value:number|null|undefined) => { const n=Number(value||0), a=Math.abs(n); if(a>=1e7)return `₹${(n/1e7).toFixed(a>=1e8?1:2)}Cr`; if(a>=1e5)return `₹${(n/1e5).toFixed(a>=1e6?1:2)}L`; if(a>=1e3)return `₹${(n/1e3).toFixed(a>=1e4?1:2)}K`; return `₹${Math.round(n).toLocaleString('en-IN')}`; };
+export const inrAxis=(value:number)=>{const a=Math.abs(value),s=(x:number)=>String(parseFloat(x.toFixed(2))); if(a>=1e7)return `₹${s(value/1e7)}Cr`;if(a>=1e5)return `₹${s(value/1e5)}L`;if(a>=1e3)return `₹${s(value/1e3)}K`;return `₹${s(value)}`};
+export const fmtDate=(v:string|Date|null|undefined)=>v?new Intl.DateTimeFormat('en-IN',{day:'2-digit',month:'short',year:'numeric'}).format(new Date(v)):'';
