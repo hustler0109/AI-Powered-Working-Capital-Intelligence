@@ -1,4 +1,4 @@
-Working Capital Intelligence
+# Working Capital Intelligence
 
 A Next.js application for exploring working-capital data, with a focus on accounts receivable (AR), accounts payable (AP), collection priorities, vendor payment priorities, customer risk, and financial exceptions.
 
