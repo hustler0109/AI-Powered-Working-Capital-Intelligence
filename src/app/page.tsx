@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { dashboardMetrics } from '@/lib/finance';
 import { inrCompact } from '@/lib/format';
 
+export const dynamic = 'force-dynamic';
+
 const capabilities = [
   {
     number: '01',
